@@ -34,8 +34,6 @@
 - Acceptance Criteria:
 - Verification:
 
-## Open Questions
-
 ## References
 ```
 

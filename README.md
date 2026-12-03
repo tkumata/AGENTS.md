@@ -35,6 +35,8 @@ GitHub Issues を Jev でトリアージして、その中から重要な一つ�
 
 Active Plan は、エージェントに働かせるセッションに対して一つのファイルになります。この中に Task を割り振っており、なんらかの原因でエージェントが止まっても途中から作業を再開できます。また、品源に作業を引き継ぐ場合にも利用できます。
 
+環境変数 TYPESAFE_API_KEY に TypeSafe AI Jev の API Key を設定してください。TypeSafe AI Jev は、Active Plan の妥当性を確認するために利用します。
+
 ### ハーネス
 
 sudo や破壊的な git や rm など危険な CLI コマンドを、PreToolUse hook でエージェントが動く前に検知して止めるためのハーネスです。

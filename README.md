@@ -35,6 +35,8 @@ GitHub Issues を Jev でトリアージして、その中から重要な一つ�
 
 Active Plan は、エージェントに働かせるセッションに対して一つのファイルになります。この中に Task を割り振っており、なんらかの原因でエージェントが止まっても途中から作業を再開できます。また、品源に作業を引き継ぐ場合にも利用できます。
 
+環境変数 TYPESAFE_API_KEY に TypeSafe AI Jev の API Key を設定してください。TypeSafe AI Jev は、Active Plan の妥当性を確認するために利用します。
+
 ### ハーネス
 
 sudo や破壊的な git や rm など危険な CLI コマンドを、PreToolUse hook でエージェントが動く前に検知して止めるためのハーネスです。
@@ -66,6 +68,13 @@ Rust 関連ファイルに変更がある場合、`Stop hook` は fingerprint �
 ## コンポーネント
 
 [GH Issues Triage](https://github.com/tkumata/gh-issues-triage): GitHub Issues をトリアージするツールです。ローカル PC で TUI として実行できますし、スキルから呼び出しても CLI としても利用できます。†1
+
+## 使い方
+
+1. GitHub Issues に Issue を起票
+2. プロジェクトディレクトリで codex を起動し、`$issue-workflow $typesafe-ai` を入力
+
+あとは勝手に計画を立てて、計画の妥当性を確認し、実装します。
 
 ## 補足
 

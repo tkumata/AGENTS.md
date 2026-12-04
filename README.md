@@ -69,6 +69,13 @@ Rust 関連ファイルに変更がある場合、`Stop hook` は fingerprint �
 
 [GH Issues Triage](https://github.com/tkumata/gh-issues-triage): GitHub Issues をトリアージするツールです。ローカル PC で TUI として実行できますし、スキルから呼び出しても CLI としても利用できます。†1
 
+## 使い方
+
+1. GitHub Issues に Issue を起票
+2. プロジェクトディレクトリで codex を起動し、`$issue-workflow $typesafe-ai` を入力
+
+あとは勝手に計画を立てて、計画の妥当性を確認し、実装します。
+
 ## 補足
 
 †1: macOS の場合 Keychain.app の認証が必要です。認証ダイアログが毎回出現します。

@@ -6,12 +6,14 @@ AGENT="${1:-codex}"
 STATE_DIR=".agent-hooks/state"
 STATE_FILE="${STATE_DIR}/pipeline_state"
 LOG_DIR="${STATE_DIR}/logs"
-REVIEW_INSTRUCTION="Rust のすべての検証に合格しました。作業を終了する前に、現在の未コミットの変更のうち、Rust 関連ファイル（*.rs、Cargo.toml、Cargo.lock、build.rs、rust-toolchain、rust-toolchain.toml、.cargo/**）のみを対象として、コード品質、正確性、リグレッション、セキュリティ、テストカバレッジの観点でレビューしてください。Markdown ファイルを含む、対象範囲外の変更はレビューしないでください。指定された範囲内で、修正可能な指摘事項をすべて修正してください。Rust 関連ファイルを変更した場合は、すべての修正を完了し、Stop hook による再検証が完了してから、作業の完了を報告してください。指摘事項がない場合は、その旨を明示的に報告し、作業を終了してください。"
+REVIEW_INSTRUCTION="Rust のすべての検証に合格しました。作業を終了する前に、現在の未コミットの変更のうち、Rust 関連ファイル（*.rs、Cargo.toml、Cargo.lock、clippy.toml、.clippy.toml、build.rs、rust-toolchain、rust-toolchain.toml、.cargo/**）のみを対象として、コード品質、正確性、リグレッション、セキュリティ、テストカバレッジの観点でレビューしてください。Markdown ファイルを含む、対象範囲外の変更はレビューしないでください。指定された範囲内で、修正可能な指摘事項をすべて修正してください。Rust 関連ファイルを変更した場合は、すべての修正を完了し、Stop hook による再検証が完了してから、作業の完了を報告してください。指摘事項がない場合は、その旨を明示的に報告し、作業を終了してください。"
 RUST_PATHS=(
   ':(glob)*.rs'
   ':(glob)**/*.rs'
   Cargo.toml
   Cargo.lock
+  clippy.toml
+  .clippy.toml
   build.rs
   rust-toolchain
   rust-toolchain.toml

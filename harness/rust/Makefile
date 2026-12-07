@@ -1,16 +1,19 @@
+dep-check:
+	cargo deny check
+
 fmt-check:
 	cargo fmt --check
 
 lint:
-	cargo clippy --all-targets --all-features -- -D warnings
+	cargo clippy --locked --all-targets --all-features -- -D warnings
 
 test:
-	cargo test --all-features
+	cargo test --locked --all-features
 
-check: fmt-check lint test
+check: dep-check fmt-check lint test
 
 build:
-	cargo build --all-features
+	cargo build --locked --all-features
 
 install:
 	cargo install --locked --path .

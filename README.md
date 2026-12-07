@@ -59,7 +59,7 @@ C/C++、assembly、ESP-IDF のビルド設定、component manifest、partition t
 
 #### Rust の場合
 
-パニックになる可能性のあるコードをエラー扱いするように Linter を設定しました。
+依存関係チェックと clippy linter を設定してコード品質をチェックするようにしています。依存関係チェックには `cargo-deny` を利用してるのでインストール (`cargo install --locked cargo-deny`) してください。
 
 Rust 関連ファイルに変更がある場合、`Stop hook` は fingerprint の変化に応じて `make check` と `make build` を実行します。検証成功後は、現在の未コミット変更を正しさ、回帰、セキュリティ、テスト、ドキュメント整合性の観点でコードレビューするよう自然言語でエージェントへ指示します。
 

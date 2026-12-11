@@ -60,11 +60,11 @@ ln -s /path/to/global-agents.md ~/.codex/AGENTS.md
 
 ### issue-workflow スキル
 
-このスキルは [GH Issues Triage](https://github.com/tkumata/gh-issues-triage) が必要です。
+このスキルを使う場合は [GH Issues Triage](https://github.com/tkumata/gh-issues-triage) のインストールが必要です。[GitHub Releases](https://github.com/tkumata/gh-issues-triage/releases) から対応するアーカイブを入手し、展開した gh-issues-triage を `$PATH` に置いてください。
 
 GitHub Issues を Jev でトリアージして、その中から重要な一つを抽出し、`$orvex:braindump-docs` スキルに渡してドキュメントを作成します。
 
-このスキルを利用することで、アイデア・課題・brain dump を GitHub Issues に集約することができます。チームで開発している中で「xxx について、どこ見ればいいの？」ということが減ります。しかも GitHub Issues が増えてもトリアージツールが必要な issue だけ抜き出してくれるので問題ないと思います。
+このスキルを利用することで、アイデア・課題・brain dump を GitHub Issues に集約することができます。チームで開発している中で「xxx について、どこ見ればいいの？」ということが減るのではないかと思っています。また、GitHub Issues が仮に増えても、このトリアージツールが重要度順に並べ替えますし、CLI 版なら必要な issue を1つ抜き出してくれるので問題ないと思います。
 
 ### braindump-docs スキル
 

@@ -22,6 +22,32 @@ codex plugin add orvex@orvex
 
 インストール後は、新しい Codex セッションでスキルを使えます。グローバル AGENTS.md と環境別フックは、必要に応じて個別に導入してください。
 
+## Codex CLI で環境別フックをプロジェクトに配置する
+
+マーケットプレイスを未登録の場合は、`codex plugin marketplace add tkumata/AGENTS.md` で登録してください。登録済みの場合は、`codex plugin marketplace upgrade orvex` で一覧を更新できます。
+
+| 選ぶ環境 | セットアップ用プラグインの追加 | 対象プロジェクトで実行するスキル |
+| --- | --- | --- |
+| Rust | `codex plugin add orvex-hooks-rust@orvex` | `$orvex-hooks-rust:setup` |
+| ESP-IDF | `codex plugin add orvex-hooks-esp-idf@orvex` | `$orvex-hooks-esp-idf:setup` |
+| Pico SDK | `codex plugin add orvex-hooks-pico-sdk@orvex` | `$orvex-hooks-pico-sdk:setup` |
+
+コミットが1件以上ある Git リポジトリで新しい Codex セッションを開き、選んだスキルに配置を依頼します。セットアップには Python 3 が必要です。配置後は Codex セッションを開き直し、`/hooks` でプロジェクトのフックを確認して信頼してください。
+
+セットアップは `.agent-hooks/` に必要なスクリプトを配置します。`.codex/hooks.json` では既存のフックとタイムアウトなどの個別設定を保持し、選んだ環境の不足分だけを追加します。同じ条件で動くフックがすでにあれば、その登録を使います。旧形式の相対パスを検出したときは、登録をそのまま保持し、サブディレクトリでも実行できる `command` への変更方法を表示します。異なる内容のフックスクリプトや不正なフック設定が見つかった場合は、配置前に止まります。
+
+ルートの `.gitignore` には、不足するルールを既存ルールより前に追加します。既存のルールやコメントは保持します。Git の `core.ignoreCase` とサブディレクトリの `.gitignore` を考慮し、既存の除外解除を妨げる可能性があるルールは追加しません。スパースチェックアウトで Git がインデックスから読む `.gitignore` も確認します。
+
+- **Rust** は [Makefile](./hooks/rust/Makefile) の `check` や `build` など、不足するターゲットだけを末尾に追加します。既存のルール、コメント、既定ターゲットは保持します。インクルードや変数で定義されるターゲットがあり、不足分を判定できない場合は、配置前に止まります。`clippy.toml` と `.vscode/settings.json` には既存の値やコメントを保持し、不足する設定だけを追加します。Git ルートにパッケージの `Cargo.toml` があれば、既存の値やコメントを保持し、不足する Rust バージョンと lint 設定だけを追加します。ワークスペースから継承している設定と、パッケージを持たない仮想ワークスペースのマニフェストはそのまま使います。
+
+  `Cargo.toml` と `clippy.toml` の設定を確認・追記するには、Python の [TOML Kit](./hooks/rust/skills/setup/scripts/requirements.txt) が必要です。
+- **ESP-IDF** は SDK を用意し、標準と異なる配置先を使う場合は `IDF_PATH` を設定してください。
+- **Pico SDK** は SDK と `clang-format` を用意してください。SDK の配置先とボードは必要に応じて `PICO_HOME` と `PICO_BOARD` で指定できます。
+
+セットアップスクリプトの `--dry-run` では、配置予定のファイル、設定のキーと値、追加するフックのイベントとコマンド、Makefile ターゲット、Git 除外ルールを表示します。セットアップによるファイルの配置や設定の変更は行いません。Git のスパースインデックスを展開せず、必要な Git オブジェクトが手元にない場合は取得せずに停止し、確認できなかった項目を表示します。このプレビューには `--no-lazy-fetch` をサポートする Git が必要です。分割インデックスを使うリポジトリでは、Git の読み取りによって `.git/sharedindex.*` の更新時刻が変わります。
+
+検証状態とログは `.agent-hooks/state/` に保存します。このディレクトリには専用の除外ルールを置きます。ログは `.agent-hooks/state/logs/` に検証ごとの最新分だけ残します。
+
 ## ルール・スキル・フック
 
 ### グローバル AGENTS.md

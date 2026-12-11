@@ -1,0 +1,10 @@
+{
+  "name": "orvex-hooks-pico-sdk",
+  "version": "0.2.0",
+  "description": "Set up Orvex hooks in a Pico SDK project",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Orvex Hooks for Pico SDK",
+    "shortDescription": "Set up project-local hooks for Pico SDK"
+  }
+}

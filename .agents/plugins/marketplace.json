@@ -1,0 +1,56 @@
+{
+  "name": "orvex",
+  "interface": {
+    "displayName": "Orvex"
+  },
+  "plugins": [
+    {
+      "name": "orvex",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "orvex-hooks-rust",
+      "source": {
+        "source": "local",
+        "path": "./hooks/rust"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "orvex-hooks-esp-idf",
+      "source": {
+        "source": "local",
+        "path": "./hooks/esp-idf"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "orvex-hooks-pico-sdk",
+      "source": {
+        "source": "local",
+        "path": "./hooks/pico-sdk"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

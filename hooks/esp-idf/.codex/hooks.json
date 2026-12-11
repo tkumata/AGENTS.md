@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "AGENT_KIND=codex \"$(git rev-parse --show-toplevel)/.agent-hooks/verify_pipeline.sh\"",
+            "timeout": 240,
+            "statusMessage": "Verifying ESP-IDF changes"
+          }
+        ]
+      }
+    ]
+  }
+}

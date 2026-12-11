@@ -1,0 +1,10 @@
+{
+  "name": "orvex-hooks-esp-idf",
+  "version": "0.2.0",
+  "description": "Set up Orvex hooks in a ESP-IDF project",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Orvex Hooks for ESP-IDF",
+    "shortDescription": "Set up project-local hooks for ESP-IDF"
+  }
+}

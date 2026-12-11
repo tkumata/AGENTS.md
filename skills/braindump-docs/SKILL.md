@@ -1,12 +1,12 @@
 ---
-name: brain-dump-docs
+name: braindump-docs
 description: >
   このスキルは、開発文書 (PRD、要件定義書、設計書、仕様書、ADR、Active Plan) の作成・更新ルール。
   ユーザか issue-workflow スキルが、この Skill を明示的に指定した場合のみ使用する。
 ---
-# Brain Dump Docs Skill
+# brain dump から開発文書を作成する
 
-* この Skill は、ユーザや `issue-workflow` スキルが `brain-dump-docs` スキルを明示的に指定した場合のみ使用し、自動選択や文脈推定によって使用しない。
+* この Skill は、ユーザや `orvex:issue-workflow` スキルが `orvex:braindump-docs` スキルを明示的に指定した場合のみ使用し、自動選択や文脈推定によって使用しない。
 * ユーザの意図を保ったまま開発に必要な文書だけを作成または更新する。ソースコードは変更しない。
 * 相談や方針確認だけの依頼では文書を生成しない。
 * ユーザの目標が何だと思うか、そしてユーザが解決しようとしている問題が何かを、あなた自身の言葉で言い換えて最初に回答する。

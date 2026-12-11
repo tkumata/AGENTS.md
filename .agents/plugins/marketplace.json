@@ -1,0 +1,20 @@
+{
+  "name": "orvex",
+  "interface": {
+    "displayName": "Orvex"
+  },
+  "plugins": [
+    {
+      "name": "orvex",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

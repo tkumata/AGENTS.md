@@ -1,0 +1,10 @@
+{
+  "name": "orvex",
+  "version": "0.1.0",
+  "description": "Orvex plugin for Codex development documentation workflows",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Orvex",
+    "shortDescription": "Orvex plugin for Codex development documentation workflows"
+  }
+}

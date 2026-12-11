@@ -7,11 +7,22 @@
 
 解決するために、何を作ろうとしてるのか、何をしたいのかなどを人間が理解するためにドキュメントは必要です。可読性・保守性のあるコードも AI が勘違いしないためには必要です。
 
-本プロジェクトは、人のあーしたいこーしたいという雑な要望 (駆動要件) から設計書・仕様書などを作成し、それを基にコーディングするような Codex 向けハーネスで、プロジェクトに依存しない汎用的なルール、ドキュメント作成・管理スキル、ソースコードの品質を一定に保つフックから構成されています。アーキテクチャ概要は下記のとおりです。
+本プロジェクトは、人のあーしたいこーしたいという要望から開発文書を作成し、それを基にコーディングするような Codex 向けハーネスで、プロジェクトに依存しない汎用的なルール、ドキュメント作成・管理スキル、ソースコードの品質を一定に保つフックから構成されています。アーキテクチャ概要は下記のとおりです。
 
 ![architecture](./docs/images/orvex-architecture.png)
 
-## ルール・スキル・ハーネス
+## Codex CLI でスキルをインストールする
+
+Orvex プラグインには、`$orvex:issue-workflow`、`$orvex:braindump-docs`、`$orvex:audit-docs` の3つのスキルが含まれます。
+
+```sh
+codex plugin marketplace add tkumata/AGENTS.md
+codex plugin add orvex@orvex
+```
+
+インストール後は、新しい Codex セッションでスキルを使えます。グローバル AGENTS.md と環境別フックは、必要に応じて個別に導入してください。
+
+## ルール・スキル・フック
 
 ### グローバル AGENTS.md
 
@@ -25,11 +36,11 @@ ln -s /path/to/global-agents.md ~/.codex/AGENTS.md
 
 このスキルは [GH Issues Triage](https://github.com/tkumata/gh-issues-triage) が必要です。
 
-GitHub Issues を Jev でトリアージして、その中から重要な一つを抽出し、`brain-dump-docs` スキルに渡してドキュメントを作成します。
+GitHub Issues を Jev でトリアージして、その中から重要な一つを抽出し、`$orvex:braindump-docs` スキルに渡してドキュメントを作成します。
 
 このスキルを利用することで、アイデア・課題・brain dump を GitHub Issues に集約することができます。チームで開発している中で「xxx について、どこ見ればいいの？」ということが減ります。しかも GitHub Issues が増えてもトリアージツールが必要な issue だけ抜き出してくれるので問題ないと思います。
 
-### brain-dump-docs スキル
+### braindump-docs スキル
 
 ユーザの曖昧なアイデアや brain dump を基に具体的な仕様などの開発に必要なドキュメント群 (PRD、要件定義書、設計書、仕様書、ADR、Active Plan) を作成します。
 
@@ -37,13 +48,14 @@ Active Plan は、エージェントに働かせるセッションに対して�
 
 環境変数 TYPESAFE_API_KEY に TypeSafe AI Jev の API Key を設定してください。TypeSafe AI Jev は、Active Plan の妥当性を確認するために利用します。
 
-### ハーネス
+### audit-docs スキル
 
-sudo や破壊的な git や rm など危険な CLI コマンドを、PreToolUse hook でエージェントが動く前に検知して止めるためのハーネスです。
+開発文書を監査し、不用な文書・文章を削除します。コンテキストを削減することで AI の負担を減らすことを目的としています。
+詳細は [audit-docs/SKILL.md](./skills/audit-docs/SKILL.md) を参照してください。
 
-フォーマッタ、リンタ、テスト、ビルド、レビューを Stop hook で引っ掛けて完了するまでループします。ESP-IDF / Pico SDK や Rust に対応しています。
+### フック
 
-Rust に関してはリンタが優秀なので、このハーネスを使うとビルド時の Warning すら出ないビルド可能なコードを生成します。
+sudo や破壊的な git や rm など危険な CLI コマンドを、`PreToolUse hook` でエージェントが動く前に検知して止め、フォーマッタ、リンタ、テスト、ビルド、レビューを `Stop hook` で条件を満たすまでループします。ESP-IDF や Pico SDK、Rust 環境に対応しています。
 
 #### Pico-SDK の場合
 
@@ -67,14 +79,14 @@ Rust 関連ファイルに変更がある場合、`Stop hook` は fingerprint �
 
 ## コンポーネント
 
-[GH Issues Triage](https://github.com/tkumata/gh-issues-triage): GitHub Issues をトリアージするツールです。ローカル PC で TUI として実行できますし、スキルから呼び出しても CLI としても利用できます。†1
+[GH Issues Triage](https://github.com/tkumata/gh-issues-triage): GitHub Issues をトリアージするツールです。ローカル PC で TUI として実行できますし、スキルから呼び出しても CLI としても利用できます(†1)。
 
 ## 使い方
 
 1. GitHub Issues に Issue を起票
-2. プロジェクトディレクトリで codex を起動し、`$issue-workflow $typesafe-ai` を入力
+2. プロジェクトディレクトリで codex を起動し、`$orvex:issue-workflow $typesafe:typesafe-ai` を入力
 
-あとは勝手に計画を立てて、計画の妥当性を確認し、実装します。
+あとは勝手に計画を立てて、計画の妥当性を確認し実装します。Issue には、細かい仕様ではなく何をしたら何になるというのを書くと上手く行きます。例えば「xxx に yyy すると zzz になる」と。
 
 ## 補足
 
@@ -82,4 +94,4 @@ Rust 関連ファイルに変更がある場合、`Stop hook` は fingerprint �
 
 ## 募集
 
-当初プロジェクト名を AGENTS.md としてルールの記述だけしていたのですが、スキルやハーネスなども追加することになりプロジェクト名と機能が乖離してきたので新しいプロジェクト名にしたいと考えています。
+当初プロジェクト名を AGENTS.md として汎用的なルールだけ書いていたのですが、スキルやフックなども増えて、プロジェクト名と思想が乖離してきたので新しいプロジェクト名にしたいと考えています。

@@ -1,10 +1,11 @@
 {
   "name": "orvex",
   "version": "0.1.0",
-  "description": "Orvex plugin for Codex development documentation workflows",
+  "description": "Triage GitHub issues, draft requirements, specifications, and implementation plans, and audit project documentation.",
   "skills": "./skills/",
   "interface": {
     "displayName": "Orvex",
-    "shortDescription": "Orvex plugin for Codex development documentation workflows"
+    "shortDescription": "GitHub issues triage, development planning, and documentation audits.",
+    "logo": "./assets/orvex-icon.png"
   }
 }

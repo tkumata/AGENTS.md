@@ -12,8 +12,7 @@ description: >
 
 ## Rules
 
-* `references/stj.md` のルールに従う。
-* 開発文書はリポジトリ規約に従い、指定がなければ日本語で作成する。
+* 文書の作成は `references/stj.md` のルールに従う。開発文書はリポジトリ規約に従い、指定がなければ日本語で作成する。
 * 確定事項、仮定、候補、未決定事項を区別する。
 * 依頼に必要な文書とコードだけを確認し、無関係な履歴や過去の計画を網羅的に調査しない。
 * 変更した文書と直接参照する仕様の範囲で確認する。
@@ -48,10 +47,7 @@ ADR は上書きせず、判断を変更する場合は新しい ADR を作成�
 * `typesafe:typesafe-ai` スキルを使用する。
 * 当該スキルの SKILL.md を読み込み、記載された手順に従う。
 * Active Plan を TypeSafe AI Jev に渡し、Noul 型で妥当性を確認する。
-* True の場合は実装に進む。
-* False の場合は Active Plan を修正し、同様の手順で再評価する。
-* TypeSafe AI Jev への問い合わせを省略してはならない。
-* TypeSafe AI Jev の回答を取得できない場合は実装を開始しない。
+* 計画と結果を `orvex:issue-workflow` スキルに戻す。
 
 ## Templates
 

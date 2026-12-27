@@ -19,3 +19,6 @@ build:
 
 install:
 	cargo install --locked --path .
+
+clean:
+	cargo clean

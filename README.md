@@ -13,14 +13,14 @@
 
 ## 🔷 Codex CLI でスキルをインストールする
 
-Orvex プラグインには、`$orvex:issue-workflow`、`$orvex:braindump-docs`、`$orvex:audit-docs` の3つのスキルが含まれます。
+Orvex をインストールすると、`$orvex:setup`、`$orvex:issue-workflow`、`$orvex:braindump-docs`、`$orvex:audit-docs` の4つのスキルが一緒にインストールされます。
 
 ```sh
 codex plugin marketplace add tkumata/AGENTS.md
 codex plugin add orvex@orvex
 ```
 
-インストール後は、新しい Codex セッションでスキルを使えます。グローバル AGENTS.md と環境別フックは、必要に応じて個別に導入してください。
+インストール後は、新しい Codex セッションでスキルを使えます。グローバルの `AGENTS.md` を使う場合は、`$orvex:setup` を実行してください。環境別フックは必要に応じて個別に導入してください。
 
 ## 🔷 Codex CLI で環境別フックをプロジェクトに配置する
 
@@ -50,13 +50,15 @@ codex plugin add orvex@orvex
 
 ## 🔷 ルール・スキル・フック
 
-### 🔹 グローバル AGENTS.md
+### 🔹 setup スキルでグローバル AGENTS.md を設定する
 
-`global-agents.md` はコードの書き方やエージェントの挙動について定義したファイルです。
+`$orvex:setup` は、すべてのプロジェクトに適用する [開発ルール](./global-agents.md) を配置します。Python 3 が必要です。
 
-```shell
-ln -s /path/to/global-agents.md ~/.codex/AGENTS.md
-```
+初回は `global-agents.md` を `~/.codex/orvex/global-agents.md` にコピーし、`~/.codex/AGENTS.md` からそのコピーへシンボリックリンクを張ります。`CODEX_HOME` を設定している場合は、そのディレクトリを `~/.codex` の代わりに使います。
+
+既存の `AGENTS.md` が通常ファイルや別のリンクの場合は、変更せずに停止します。移行する場合は、既存のファイルまたはリンクを退避してから再実行してください。
+
+プラグインを更新してもリンクとコピーはそのまま残ります。新しいルールを反映するには、更新後に新しい Codex セッションで `$orvex:setup` を再実行してください。内容が同じ場合はコピーを変更しません。差分がある場合は、承認後にコピーを更新します。変更したルールは次のセッションから使えます。
 
 ### 🔹 issue-workflow スキル
 
@@ -116,7 +118,7 @@ Rust 関連ファイルに変更がある場合、`Stop hook` は fingerprint �
 
 ## 🔷 活用事例
 
-<https://tkumata.github.io>
+<https://tkumata.github.io/orvex-gh-issues-triage/>
 
 ## 🔷 補足
 

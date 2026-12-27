@@ -1,7 +1,7 @@
 {
   "name": "orvex",
-  "version": "0.1.0",
-  "description": "Triage GitHub issues, draft requirements, specifications, and implementation plans, and audit project documentation.",
+  "version": "0.2.0",
+  "description": "Set up global AGENTS.md, triage GitHub issues, draft requirements, specifications, and implementation plans, and audit project documentation.",
   "skills": "./skills/",
   "interface": {
     "displayName": "Orvex",

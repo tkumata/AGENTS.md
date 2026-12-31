@@ -41,6 +41,7 @@ codex plugin add orvex@orvex
 - **Rust** は [Makefile](./hooks/rust/Makefile) の `check` や `build` など、不足するターゲットだけを末尾に追加します。既存のルール、コメント、既定ターゲットは保持します。インクルードや変数で定義されるターゲットがあり、不足分を判定できない場合は、配置前に止まります。`clippy.toml` と `.vscode/settings.json` には既存の値やコメントを保持し、不足する設定だけを追加します。Git ルートにパッケージの `Cargo.toml` があれば、既存の値やコメントを保持し、不足する Rust バージョンと lint 設定だけを追加します。ワークスペースから継承している設定と、パッケージを持たない仮想ワークスペースのマニフェストはそのまま使います。
 
   `Cargo.toml` と `clippy.toml` の設定を確認・追記するには、Python の [TOML Kit](./hooks/rust/skills/setup/scripts/requirements.txt) が必要です。
+
 - **ESP-IDF** は SDK を用意し、標準と異なる配置先を使う場合は `IDF_PATH` を設定してください。
 - **Pico SDK** は SDK と `clang-format` を用意してください。SDK の配置先とボードは必要に応じて `PICO_HOME` と `PICO_BOARD` で指定できます。
 

@@ -7,9 +7,9 @@
 
 解決するために、何を作ろうとしてるのか、何をしたいのかなどを人間が理解するためにドキュメントは必要です。可読性・保守性のあるコードも AI が勘違いしないためには必要です。
 
-本プロジェクトは、人のあーしたいこーしたいという要望から開発文書を作成し、それを基にコーディングするような Codex 向けハーネスで、プロジェクトに依存しない汎用的なルール、ドキュメント作成・管理スキル、ソースコードの品質を一定に保つフックから構成されています。アーキテクチャ概要は下記のとおりです。
+本プロジェクトは、人のあーしたいこーしたいという要望から開発文書を作成し、それを基にコーディングするような Codex 向けハーネスで、プロジェクトに依存しない汎用的なルール、ドキュメント作成・管理スキル、ソースコードの品質を一定に保つフックから構成されています。アーキテクチャ概要図は以下です。
 
-![architecture](./docs/images/orvex-architecture.png)
+![Orvex Architecture](./docs/images/orvex-architecture.svg)
 
 ## 🔷 Codex CLI でスキルをインストールする
 
@@ -22,7 +22,7 @@ codex plugin add orvex@orvex
 
 インストール後は、新しい Codex セッションでスキルを使えます。グローバルの `AGENTS.md` を使う場合は、`$orvex:setup` を実行してください。環境別フックは必要に応じて個別に導入してください。
 
-## 🔷 Codex CLI で環境別フックをプロジェクトに配置する
+## 🔷 Codex CLI で環境別フックをプロジェクトに配置する (任意)
 
 マーケットプレイスを未登録の場合は、`codex plugin marketplace add tkumata/AGENTS.md` で登録してください。登録済みの場合は、`codex plugin marketplace upgrade orvex` で一覧を更新できます。
 
@@ -41,6 +41,7 @@ codex plugin add orvex@orvex
 - **Rust** は [Makefile](./hooks/rust/Makefile) の `check` や `build` など、不足するターゲットだけを末尾に追加します。既存のルール、コメント、既定ターゲットは保持します。インクルードや変数で定義されるターゲットがあり、不足分を判定できない場合は、配置前に止まります。`clippy.toml` と `.vscode/settings.json` には既存の値やコメントを保持し、不足する設定だけを追加します。Git ルートにパッケージの `Cargo.toml` があれば、既存の値やコメントを保持し、不足する Rust バージョンと lint 設定だけを追加します。ワークスペースから継承している設定と、パッケージを持たない仮想ワークスペースのマニフェストはそのまま使います。
 
   `Cargo.toml` と `clippy.toml` の設定を確認・追記するには、Python の [TOML Kit](./hooks/rust/skills/setup/scripts/requirements.txt) が必要です。
+
 - **ESP-IDF** は SDK を用意し、標準と異なる配置先を使う場合は `IDF_PATH` を設定してください。
 - **Pico SDK** は SDK と `clang-format` を用意してください。SDK の配置先とボードは必要に応じて `PICO_HOME` と `PICO_BOARD` で指定できます。
 
@@ -123,7 +124,3 @@ Rust 関連ファイルに変更がある場合、`Stop hook` は fingerprint �
 ## 🔷 補足
 
 †1: macOS の場合 Keychain.app の認証が必要です。認証ダイアログが毎回出現します。
-
-## 🔷 募集
-
-当初プロジェクト名を AGENTS.md として汎用的なルールだけ書いていたのですが、スキルやフックなども増えて、プロジェクト名と思想が乖離してきたので新しいプロジェクト名にしたいと考えています。

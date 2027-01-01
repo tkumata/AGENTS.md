@@ -1,6 +1,6 @@
 {
   "name": "orvex",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Set up global AGENTS.md, triage GitHub issues, draft requirements, specifications, and implementation plans, and audit project documentation.",
   "skills": "./skills/",
   "interface": {
